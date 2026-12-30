@@ -1,0 +1,32 @@
+name: Render Abadco
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg unzip
+      - run: npm ci
+      - run: npm run prepare-media
+      - run: npm run check
+      - run: npm run render
+        env:
+          BROWSER_BIN: /usr/bin/google-chrome
+      - run: python3 validate.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: abadco-1080p
+          path: |
+            output/abadco-case-study-1080p.mp4
+            output/report.json
+            output/review-*.jpg
+          if-no-files-found: error
+          retention-days: 30

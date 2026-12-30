@@ -259,7 +259,7 @@ function opening(f: number) {
       )}
       {!pull && (
         <>
-          {txt("تنفيذ التصميم", 1340, 310, 57, blue, 5)}
+          {txt("تنفيذ التصميم", 1340, 310, 57, blue, f + 8)}
           {at(
             1340,
             540,
@@ -289,7 +289,7 @@ function opening(f: number) {
             </svg>,
           )}
           {txt(String(Math.round(15 * ease(f - 42, 30))), 1340, 542, 166)}
-          {txt("دقيقة", 1340, 798, 60, orange, 62)}
+          {txt("دقيقة", 1340, 798, 60, orange, f - 61)}
         </>
       )}
       {f >= 113 &&
@@ -327,7 +327,7 @@ function services(f: number) {
         274,
         93,
         paper,
-        f < 522 ? f - 371 : f - 522,
+        f < 522 ? f - 365 : f - 522,
       )}
       {["محطة وقود", "فندق", "مجالس", "مطعم", "محلات"].map((s, i) => {
         const x = 1620 - i * 330,
@@ -386,7 +386,7 @@ function mapScene(f: number) {
           : 1640 - (n === 3 ? 460 : 1350) * p;
   const y =
     n === 8
-      ? 653 - 193 * Math.sin(Math.PI * Math.min(1, p * 1.65))
+      ? 653 - 191 * Math.max(0, 1 - ((x - 1300) / 210) ** 2)
       : n === 9
         ? 278 + 182 * p
         : 653;
@@ -579,7 +579,7 @@ function gallery(names: string[], t: number, w: number, y = 535, raw = false) {
           s,
           x,
           y + 55 * (1 - a),
-          w * (0.94 + 0.06 * a),
+          w * (0.92 + 0.06 * a + 0.02 * ease(t, 60)),
           0,
           raw ? [100] : [],
           1,
@@ -631,7 +631,7 @@ function majlis(f: number) {
   if (f < 2750)
     return (
       <>
-        {txt("متى نحتاج إلى مكان خاص؟", 960, 192, 69, paper, f - 2653)}
+        {txt("متى نحتاج إلى مكان خاص؟", 960, 192, 69, paper, f - 2647)}
         {gallery(maj, f - 2662, 400, 550, true)}
         {labels.map((s, i) => (
           <React.Fragment key={s}>
@@ -791,14 +791,14 @@ function work(f: number) {
     return (
       <>
         {txt("بقية الخدمات", 960, 250, 78, paper, f - 3726)}
-        {gallery([...hotels, sweet, ...road], f - 3726, 305, 613)}
+        {gallery([...hotels, sweet, ...road], f - 3718, 305, 613)}
       </>
     );
   if (f < 3900)
     return (
       <>
-        {gallery([...maj, ...hotels, home], f - 3799, 245, 293)}
-        {gallery([sweet, ...road, fuel, stop, all], f - 3803, 245, 660)}
+        {gallery([...maj, ...hotels, home], f - 3791, 245, 293)}
+        {gallery([sweet, ...road, fuel, stop, all], f - 3795, 245, 660)}
         {txt("رسائل مختلفة تحت هوية واحدة", 960, 929, 49, orange, f - 3821)}
       </>
     );
@@ -955,15 +955,36 @@ function finish(f: number) {
     </>
   );
 }
+function scene(f: number) {
+  return f < 284
+    ? opening(f)
+    : f < 654
+      ? services(f)
+      : f < 1673
+        ? mapScene(f)
+        : f < 1981
+          ? study(f)
+          : f < 2365
+            ? restaurant(f)
+            : f < 3095
+              ? majlis(f)
+              : f < 3402
+                ? sweets(f)
+                : f < 3726
+                  ? gauge(f)
+                  : f < 4333
+                    ? work(f)
+                    : finish(f);
+}
 function Movie() {
   const f = useCurrentFrame(),
     ch = timing.chapters.find((c) => f < c.endFrameExclusive)!;
   const cuts = [
     284, 371, 654, 742, 827, 1081, 1148, 1673, 1789, 1981, 2365, 2653, 2750,
     2843, 2910, 3001, 3095, 3186, 3440, 3726, 3799, 3900, 4093, 4153, 4213,
-    4273, 4333, 4476, 4804, 5049,
+    4273, 4333, 4476, 4804,
   ];
-  const d = cuts.find((c) => Math.abs(f - c) < 7);
+  const d = cuts.find((c) => f >= c && f - c < 12);
   return (
     <AbsoluteFill
       style={{
@@ -982,30 +1003,18 @@ function Movie() {
           {txt(String(ch.chapter).padStart(2, "0"), 125, 109, 32, blue)}
         </>
       )}
-      {f < 284
-        ? opening(f)
-        : f < 654
-          ? services(f)
-          : f < 1673
-            ? mapScene(f)
-            : f < 1981
-              ? study(f)
-              : f < 2365
-                ? restaurant(f)
-                : f < 3095
-                  ? majlis(f)
-                  : f < 3402
-                    ? sweets(f)
-                    : f < 3726
-                      ? gauge(f)
-                      : f < 4333
-                        ? work(f)
-                        : finish(f)}
-      {d &&
-        at(960, 540, 1920, 1080, null, {
-          background: ink,
-          opacity: 0.52 * (1 - ease(Math.abs(f - d), 7)),
-        })}
+      {scene(f)}
+      {d && (
+        <AbsoluteFill
+          style={{
+            background:
+              "radial-gradient(ellipse at 25% 37%,#1a3d54,#091c31 65%,#051322)",
+            opacity: 1 - ease(f - d + 1, 12),
+          }}
+        >
+          <Freeze frame={d - 1}>{scene(d - 1)}</Freeze>
+        </AbsoluteFill>
+      )}
     </AbsoluteFill>
   );
 }
