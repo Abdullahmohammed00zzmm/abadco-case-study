@@ -76,3 +76,43 @@ const table=f>=1843,t=f-(table?1843:1789),a=ease(f-1931,20)
 return <>{txt('الدراسة التسويقية',960,190,66,orange,f-1789)}
 {at(960-1350*a,575,1420,1420*(table?525:255)/1310,pic('study/study-'+(table?'audience-table':'title')+'.png'),{boxShadow:shadow,transform:'scale('+(0.91+0.12*ease(t,76))+')',opacity:1-a})}
 {f>=1931&&txt('الإعلانات',960+950*(1-a),545,154,paper,f-1931)}</>}
+function restaurant(f:number){
+const i=[1981,2038,2102,2158,2225,2291].filter(v=>f>=v).length-1
+const start=[1981,2038,2102,2158,2225,2291][i],t=f-start
+return <>{i<3?video('restaurant-ad',1981,0,510,i>0):video('restaurant-ad',start,[0,0,0,349,436,544][i],510)}
+{icon(i<2?3:4,1305,285,128,blue)}
+{pair(1305,['إعلان المطعم','هل أستهدف','المطعم','الجمهور المستهدف','ما الذي يهمّ','إطلالة على'][i],['من نخاطب؟','الزبائن؟','للإيجار','أصحاب المطاعم والمستثمرين','المستثمر؟','الخط العام'][i],t,i===3?60:88,570)}
+{i===1&&at(1305,648,460*ease(t-18),9,null,{background:orange,transform:'rotate(-8deg)'})}</>}
+function gallery(names:string[],t:number,w:number,y=535,raw=false){
+return names.map((s,i)=>{
+const a=ease(t-i*3,16),x=960+((names.length-1)/2-i)*(w+38)
+return <React.Fragment key={s}>{poster(s,x,y+55*(1-a),w*(.94+.06*a),0,raw?[100]:[],1,{opacity:a})}</React.Fragment>})}
+function majlis(f:number){
+if(f<2653){const a=ease(f-2462,18)
+return <>{at(1370,535,695,620,<>{icon(2,348,167,150)}{txt('جلسة خاصة',348,342,69)}{txt('لماذا يدفع العميل؟',348,491,56,orange,f-2533)}</>,{border:'3px solid #375467'})}
+{a<1&&at(550,535,695,620,<>{txt('المنافس',348,185,62,ink,f-2365)}{txt('مجانًا',348,365,104,ink,f-2424)}</>,{background:paper,opacity:1-a})}
+{a>0&&<>{poster(maj[0],550,470,520,0,[1],1,{opacity:a})}{txt('مجلس صاحبك',550,884,60,orange,f-2462)}</>}</>}
+const labels=['لقاء الأصدقاء','استقبال الضيوف','ليلة العمر']
+if(f<2750)return <>{txt('متى نحتاج إلى مكان خاص؟',960,192,69,paper,f-2653)}{gallery(maj,f-2662,400,550,true)}{labels.map((s,i)=><React.Fragment key={s}>{txt(s,1398-438*i,890,42,blue,f-2690-i*10)}</React.Fragment>)}</>
+if(f>=3001)return <>{gallery(maj,f-2998,507,465)}{['نفس المجلس','ثلاث مناسبات','ثلاث رسائل'].map((s,i)=><React.Fragment key={s}>{txt(s,1505-i*545,900,55,i===2?orange:paper,f-3001-i*27)}</React.Fragment>)}</>
+const i=f<2843?0:f<2910?1:2,t=f-[2750,2843,2910][i]
+return <>{poster(maj[i],525,540,706,t,[13,34],1+.05*(1-ease(t,13)))}
+{txt('٠'+['١','٢','٣'][i],1350,353,142,orange,t)}
+{txt(labels[i],1350,562,81,paper,t-5)}
+{[0,1,2].map(j=><React.Fragment key={j}>{at(1510-j*160,730,140,7,null,{background:j===i?orange:'#345169'})}</React.Fragment>)}</>}
+function sweets(f:number){
+if(f<3186)return <>{video('field-sweets',3095,100)}{icon(7,1320,277,129,blue)}{pair(1320,'ما علاقة الحلويات','بالسفر؟',f-3110,78,575)}</>
+const zoom=1+.10*ease(f-3186,104)+.25*ease(f-3303,13)-.35*ease(f-3329,14)
+return <>{poster(home,527,540,714,f,[3347,3373],zoom)}
+{f<3329?pair(1330,'لحظة العودة',f<3285?'إلى البيت':'إيش جبت لي؟',f-3186):pair(1330,'من سؤال صغير','إلى عبارة إعلانية',f-3329,74)}</>}
+function gauge(f:number){
+const z=ease(f-3532,22)*(1-ease(f-3604,13)),a=ease(f-3617,12)*(1-ease(f-3705,10))
+return <>
+{poster(f<3440?home:fuel,532,540,707,f,[3490,3512],1,{opacity:1-z})}
+{z>0&&at(532,540,840,840,<>{at(488,318,1260,1575,pic('layers/fuel-gauge/background.webp'))}
+{[[231,518],[515,717]].map(([x,y],i)=><React.Fragment key={i}>{at(x,y,137,137,null,{border:'5px solid '+paper,borderRadius:90,opacity:ease(f-3551-i*31)})}</React.Fragment>)}</>,{overflow:'hidden',borderRadius:420,opacity:z})}
+{!a&&f<3617&&(f<3487?pair(1340,'وراء كل تفصيل','قرار',f-3402,79):f<3532?pair(1340,'إعلان','محطة الوقود',f-3487):<>{txt('الخط الأحمر',1340,450,80,orange,f-3540)}{txt('لمبة الوقود',1340,600,80,paper,f-3580)}</>)}
+{a>0&&at(1350,540,726,780,<>{txt('افتراض',363,100,50,blue)}
+{at(363,363,550,340,<svg viewBox="0 0 550 340"><path d="M40 290A235 235 0 0 1 510 290" stroke={blue} strokeWidth="25" fill="none" strokeDasharray="5 12"/><path d="M275 290L70 290" stroke={orange} strokeWidth="14" strokeLinecap="round" transform={'rotate('+165*ease(f-3619,32)+' 275 290)'}/><circle cx="275" cy="290" r="23" fill={paper}/></svg>)}
+{txt('خزان ممتلئ',363,565,58)}{txt('هل يبقى التأثير نفسه؟',363,683,50,orange,f-3661)}</>,{border:'3px dashed '+blue,opacity:a})}
+{f>=3714&&txt('أكيد لا',1340,540,100,orange)}</>}
