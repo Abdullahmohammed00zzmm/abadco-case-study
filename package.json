@@ -1,0 +1,22 @@
+{
+  "dependencies": {
+    "@remotion/cli": "4.0.553",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "jsqr": "1.4.0",
+    "pngjs": "7.0.0",
+    "prettier": "3.10.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.553",
+    "typescript": "7.1.2"
+  },
+  "name": "abadco",
+  "private": true,
+  "scripts": {
+    "prepare-media": "unzip -oq Abadco_Case_Study_Part01.zip && unzip -oq Abadco_Case_Study_Part02.zip && python3 verify.py && python3 mix.py",
+    "studio": "remotion studio src/index.tsx --public-dir=abadco/assets",
+    "render": "bash render.sh",
+    "check": "tsc"
+  }
+}
