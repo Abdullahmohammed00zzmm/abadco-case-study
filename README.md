@@ -18,6 +18,7 @@ npm run studio
 ```bash
 npm run render
 python3 validate.py
+python3 continuity.py
 ```
 
 يمكن تحديد مسار Chrome أو Chromium المثبت مسبقًا بتعيين متغير البيئة BROWSER_BIN. لتوليد إطارات المراجعة فقط نفّذ
