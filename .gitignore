@@ -5,3 +5,4 @@ output/
 
 direction/
 v2/cache/
+__pycache__/
