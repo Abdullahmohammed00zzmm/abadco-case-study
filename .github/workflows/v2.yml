@@ -1,0 +1,31 @@
+name: Abadco V2 master
+on:
+  workflow_dispatch:
+  push:
+    tags: ['render-v2-*']
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg unzip libegl1 libegl-mesa0 libgl1-mesa-dri
+      - run: npm ci && npm ci --prefix v2 && python -m pip install -r v2/requirements.txt
+      - run: bash v2/render.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Abadco-V2
+          path: |
+            output/v2/studio-master.mp4
+            output/v2/abadco-v2-1080p.mp4
+            output/v2/*.flac
+            output/v2/report.json
+          if-no-files-found: error

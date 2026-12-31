@@ -11,3 +11,6 @@ python3 v2/sound.py
 python3 v2/assemble.py "$@"
 python3 v2/validate.py
 python3 v2/continuity.py
+for stem in voice effects; do
+  ffmpeg -v error -y -i "output/v2/$stem.wav" -c:a flac "output/v2/$stem.flac"
+done
