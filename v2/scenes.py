@@ -138,7 +138,7 @@ def arc(names,offset,w=5.72,theta=.47,y=.26,z=0,fold=0,exitSide=0):
   a=(j-offset)*theta
   if abs(a)>1.66:continue
   r=(w+.55)/theta
-  x=sin(a)*r+(j-1)*exitSide*8;depth=z+(cos(a)-1)*r-abs(j-1)*exitSide*5
+  x=sin(a)*r+(j-1)*exitSide*13;depth=z+(cos(a)-1)*r-abs(j-1)*exitSide*5
   g=T(x,y,depth,-a*49+fold,0,0)
   ground(x,depth,w,y-w*.625-.38)
   card(g,w,w*1.25,art(n),brass)
@@ -321,7 +321,7 @@ def board(f):
   if not near and n!=6:
    for i,s in enumerate(['عدن','لحج']):text(s,m@T(6.71-13.42*i,.08,4,rx=-90),.81,ink)
   if n in (3,4,5,6):
-   g=T(4.03,2.8 if n!=6 else 3.21,0,-7,rx=-19)
+   g=T(4.03,2.8 if n!=6 else 3.91,0,-7,rx=-19)
    text(['بداية الرحلة','قريب من وجهته','لماذا يتوقّف؟','كيف نجذب أهل المنطقة؟'][n-3],g,.89,ink,t,8.8)
   if n==5:text('؟',m@T(-2.26,3.94,-.7),2.41,ink,t,thick=9)
  else:
@@ -335,7 +335,7 @@ def board(f):
    if u>.67:route(m,end+.33*(start-end),z,xx,zz,1,c,.135)
    if f>=k:auto(m@T(xx,.08,zz,-35*E(u,.66,.26) if i==2 else 0)@S(.64),c)
    text(s,m@T(1.6,.11,z-1.29,rx=-82),.73,c,f-1273-8*i,2.74)
-  if f>=1465:text('توقّف',m@T(-4.3,2.43,-1.18),.71,amber,f-1465)
+  if f>=1465:text('توقّف',m@T(-4.3,3.08,-1.18),.71,white,f-1465)
 def story(f):
  if f<654:services(f)
  elif f<1673:board(f)
@@ -453,3 +453,82 @@ def later(f):
  elif f<3095:councils(f)
  elif f<3402:sweets(f)
  else:outro(f)
+def outro(f):
+ if f<4476:
+  t=f-4333;a=E(t,49,26);b=E(t,107,28)
+  cam(f,True,z=21.48,yaw=8-14*E(t,0,120),pitch=4)
+  x=-3.84-.08*a
+  ground(x,0,6)
+  m=T(x,0,0,13-9*b,0,3)
+  if t<50:
+   card(m,6.39,7.99,art(stop))
+   dial(T(3.72,0,-.32,-18+12*E(t,0,49)),6.22,75,True)
+  else:
+   card(m,6.25,7.81,raw(stop))
+   for i,k in enumerate([0,1,2]):
+    d=(1-b)*a
+    g=m@T((i+1)*.52*d,.23*d*i,(i+1)*(.61*d+.022),-7*d)
+    if d:glass(g,6.25,7.81,.16*d)
+    flat(g@T(z=.035),6.25,7.81,layer(stop,[1,2,0][i]))
+    text(['فهم المشروع','اختيار الرسالة','ثم التصميم'][i],T(4.91,1.62-1.62*i,.56,-7),.94 if i<2 else 1.13,amber if i==2 else ink,f-[4390,4417,4444][i],6.68,thick=4 if i==2 else 0)
+  return
+ end=f>=4940
+ f=min(f,5049)
+ t=f-4476
+ a=E(f,4926,58)
+ cam(f,z=22-1*E(t,0,84),yaw=9*(1-E(t,0,117)),pitch=3*(1-E(t,0,94)))
+ name='عبدالله الوحيشي'
+ if f<4804 or end:
+  m=T(-4.73,0,-.22,10*(1-a)+58*(1-E(t,0,23)),0,2*(1-a))
+  ground(-4.73,-.22,7.3,-4.11)
+  box(m@T(z=-.27),7.61,7.61,.31,brass,'edge',.73)
+  card(m,7.34,7.34,'brand/abdullah-portrait.webp',ink)
+  g=T(4.12,0,.04,-6*(1-a))
+  text(name,g@T(y=2.79 if end else 2.17),1.02,white,t-17,8.58)
+  if f<4587 or end:
+   if end:
+    text('واتساب',g@T(y=1.53),.52,ice,f-4940)
+    text('967 772 975 212',g@T(.24,.56),.8,amber,f-4947,8.82)
+    if f>=4957:
+     left=.24-lettering("967 772 975 212",True).width*.4/180-.235
+     for a0 in [0,90]:box(g@T(left,.56,.01,rz=a0),.35,.074,.024,amber,"box")
+    q=pop(f,4972,27)
+    if q:card(g@T(y=-2.07,ry=-56*(1-q)),3.74*q,3.74*q,'brand/abdullah-whatsapp-qr.png',white)
+   else:
+    text('طالب تسويق رقمي ومصمم',g@T(y=.14),.63,ice,t-42,8.5,False)
+    text('وصانع محتوى إعلاني.',g@T(y=-1),.67,white,t-62,8,False)
+  elif f<4729:
+   for i in range(2):
+    u=f-[4587,4658][i]
+    if u<1:continue
+    m=g@T(1.92-4.28*i,-.72,ry=42*(1-E(u)),rz=3-6*i)@S(pop(u))
+    if i:
+     box(m,2.55,2.42,.23,white)
+     box(m@T(y=.87,z=.13),2.55,.68,.08,amber)
+     for j in range(3):
+      for k in range(4):box(m@T(-.86+.56*k,.16-.49*j,.14),.33,.27,.04,ink if j!=k else amber)
+    else:card(m,2.11,2.64,raw(home))
+    text(['إعلان واحد','محتوى مستمر'][i],g@T(1.92-4.28*i,-2.93),.53,white,u,4)
+  else:
+   for j,s in enumerate(['مش ضروري','تجهّز أفكار']):
+    u=E(f,4771+j*5,23)
+    text(s,g@T(1.7*u,.16-1.39*j+u,2*u),.94,[white,amber][j],f-4729-j*6,7,opacity=1-u)
+ else:
+  t=f-4804
+  m=T(-2.93-10*E(t,128,15),0,-.11,45*(1-E(t,0,31))+6,0,3)
+  ground(-3,0,6.3)
+  box(m,6.32,9.33,.36,steel,'soft',.7)
+  box(m@T(z=.19),6.19,9.18,.14,ink,'soft')
+  g=m@T(z=.28)
+  box(g,5.79,8.76,.039,'e5efe5','soft')
+  box(g@T(y=3.46,z=.04),5.77,1.76,.056,'155d51','soft')
+  box(g@T(y=4.12,z=.09),1.24,.16,.032,ink)
+  text(name,g@T(y=3.3,z=.11),.54,white,t,5)
+  q=E(t,52,15)
+  if q:
+   y=-2.12+2.52*E(t,112,16)
+   box(g@T(y=y,z=.12),5.18,1.76*q,.08,'a7dfbb','soft')
+   for j,s in enumerate(['يا عبدالله معي مشروع','كذا وكذا، هل أنت فاضي؟']):
+    text(s,g@T(y=y+.39-.76*j,z=.19),.401,ink,t-64-j*24,4.94)
+  text('تواصل معي',T(4.17,.73,.09,-10),.92,white,t+5,6.85)
+  text('على واتساب',T(4.17,-.61,.09,-10),1.05,ice,t-24,7)
