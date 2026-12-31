@@ -16,7 +16,7 @@ if(mode==5){
  base+=exp(-7.*abs(q.y-.69))*vec3(.07,.058,.045)*(1.-.55*abs(q.x));
  base+=grain(gl_FragCoord.xy)*.023;
 }else if(mode==1){
- vec4 t=texture(img,U);a*=t.a*smoothstep(-.015,0.,U.x-1.+mask);if(a<.006)discard;base*=t.rgb;
+ vec4 t=texture(img,gl_FrontFacing?U:vec2(1.-U.x,U.y));if(!gl_FrontFacing)t.rgb=mix(t.rgb,vec3(.93,.9,.84),.87);a*=t.a*smoothstep(-.015,0.,U.x-1.+mask);if(a<.006)discard;base*=t.rgb;
 }else if(mode==2||mode==3){a*=exp(-r*(mode==2?4.3:3.6));}
 else{
  vec3 n=normalize(N),v=normalize(eye-P),R=reflect(-v,n);

@@ -30,7 +30,10 @@ def dial(m,d,t,clock=False):
   text(str(round(15*E(t,23,34))),m@T(y=.23,z=.57),2.18,amber,thick=5)
   text('دقيقة',m@T(y=-1.12,z=.55),.59,white,t-53)
  else:
-  for i,s in enumerate(['E','F']):text(s,m@T(i*2.86-1.43,-1.13,.52),.45,white)
+  for i in range(2):
+   g=m@T(i*2.15-1.16,-1.33,.55)
+   box(g,.045,.34,.03,white,'box')
+   for j in range(3-i):box(g@T(.088,.15-.15*j),.21,.04,.03,white,'box')
   needle=m@T(z=.6,rz=126-252*E(t,3,32))
   box(needle@T(y=.86),.114,2.35,.09,amber)
   disk(m@T(z=.68),.52,.16);disk(m@T(z=.78),.32,.1,ink)
@@ -72,28 +75,28 @@ def study(f):
   cam(f,x=-.6+.65*a,z=19.8+1.3*a,yaw=-9+12*t/116,pitch=4)
   ground(-4,0,5)
   for j in [2,1]:
-   m=T(-4+j*(1.4+2*a),-.15,-1*j,ry=-11*j,rz=-8*j)
+   m=T(-4+j*(.75+.56*a),-.15,-1*j,ry=-11*j,rz=-8*j)
    card(m,4.45,7.92,sheet(1+j if j==1 else 4))
   m=T(-3.4-a,0,0,10,0,4-4*a)
   if t<58:screen(m,4.5,'field-station-night',1673,1731,13,f)
   else:screen(m,4.5,'field-sweets',1731,1789,68,f)
-  text('من الميدان',T(4.5,1,-.1,-9),1.13,white,t,7)
-  text('إلى الدراسة',T(4.5,-.47,0,-9),1.25,amber,t-44,7,thick=4)
+  text('من الميدان',T(4.85,1,-.1,-9),1.13,white,t,7)
+  text('إلى الدراسة',T(4.85,-.47,0,-9),1.25,amber,t-44,7,thick=4)
   return
  t=f-1789;q=E(t,24,68);b=E(f,1931,32)
  cam(f,warm=E(t,11,28),yaw=-14*(1-E(t,0,36)),pitch=7*(1-E(t,0,32)),z=21.9-1.13*E(t,28,74))
- m=T(-2.22*(1-q)-12*b,.08,-.1,-4*(1-q)-84*b,0,4*(1-q))
+ m=T(-.54*(1-q)-12*b,.08,-.1,-4*(1-q)-84*b,0,4*(1-q))
  ground(-2*(1-q),0,8)
  w=6.32;h=8.94
- for i,n in enumerate([9,8,6,5,4,1]):
+ for i,n in enumerate([1,4,5,6,9,8]):
   x=(-1 if i%2 else 1);a=E(t,3+i*4,66)
   g=m@T(x*(4.4+i*.53)*a,-.37*(1-a),-2.8+i*.35,-20*x*a,0,-x*(9-i)*a)
   card(g,w*.82,h*.82,sheet(n),white,.038)
  box(m@T(z=-.27),w+.05,h+.05,.49,ink,'box')
  for i in range(9):box(m@T(z=-.42+.046*i),w,h,.042,'fcf7ed' if i%3 else 'c8bcb0','box')
  flat(m,w,h,sheet(2))
- for j,(i,k) in enumerate([(5,87),(4,55),(1,25)]):
-  a=E(t,k,23)
+ for j,(i,k) in enumerate([(6,87),(5,66),(4,45),(1,25)]):
+  a=E(t,k,18)
   if a>=1:continue
   g=m@T(-w/2,0,.025+j*.035,ry=-173*a)@T(w/2)
   flat(g,w,h,sheet(i),curl=.78*sin(a*pi))
@@ -101,18 +104,18 @@ def study(f):
 def gauge(f):
  t=f-3402
  if f<3487:
-  cam(f,z=12+9*E(t,0,71),yaw=-15+24*t/85,pitch=8)
+  cam(f,z=14+8*E(t,0,71),yaw=-15+24*t/85,pitch=8)
   glow(T(0,0,-3),19,15,amber,.32)
-  dial(T(-3,.03,0,12),7.7,t,False)
-  text('أصغر التفاصيل',T(4.2,.77,.4,-10),.87,white,t,7.1)
+  dial(T(-3.04,.03,0,12),7.7,t,False)
+  text('أصغر التفاصيل',T(4.03,.77,.4,-10),.87,white,t,7.1)
   text('وراءها قرار',T(4.2,-.65,.5,-10),1.08,amber,t-36,7.1,thick=4)
   return
  a=E(f,3527,21)*(1-E(f,3600,24));b=E(f,3615,20);c=E(f,3706,9)
- cam(f,x=-.85*a,z=21.4-1.2*a,yaw=6*sin((f-3487)*.026),pitch=2)
- x=-.1-3.95*b-1.53*a
+ cam(f,x=0,z=21.4-1.2*a,yaw=6*sin((f-3487)*.026),pitch=2)
+ x=-.1-3.95*b-3.91*a
  ground(x,0,7)
- m=T(x+.6*a,0+2.51*a,.05,-7+14*b,0,-2+2*a)
- w=7.05+6.1*a
+ m=T(x+.6*a,0+2.16*a,.05,-7+14*b,0,-2+2*a)
+ w=7.05+4.88*a
  if f<3510:build(fuel,m,w,f-3487,[0,8])
  else:card(m,w,w*1.25,art(fuel))
  for i,(u,v) in enumerate([(.271,.626),(.516,.752)]):
@@ -121,11 +124,43 @@ def gauge(f):
    g=m@T(w*(u-.5),w*1.25*(.5-v),.22)
    ring(g,k*(1.24+i*.4),white,True);glow(g,2.6,2.6,amber,k*.27)
  if f>=3532 and f<3617:
-  text('الخط الأحمر',T(5,1,.5,-9),.86,amber,f-3536,6.1,opacity=1-E(f,3599))
-  text('لمبة الوقود',T(5,-.43,.5,-9),.86,white,f-3565,6.1,opacity=1-E(f,3599))
+  text('الخط الأحمر',T(5.72,1,.5,-9),.74,amber,f-3543,6.1,opacity=1-E(f,3594,7))
+  text('لمبة الوقود',T(5.72,-.43,.5,-9),.74,white,f-3565,6.1,opacity=1-E(f,3594,7))
  if b:
   g=T(12-7.93*b+10*c,0,-.22,-15+10*b)
   dial(g,5.95,f-3617)
   text('لو الخزان ممتلئ',g@T(y=3.82),.73,ice,f-3617,7)
   text('هل يبقى نفس التأثير؟',g@T(y=-3.86),.72,white,f-3656,7.8)
  if c:text('لا',T(4.2,0,1),2.92,amber,f-3707,thick=8)
+def arc(names,offset,w=5.72,theta=.47,y=.26,z=0,fold=0,exitSide=0):
+ # Cylindrical spacing is tied to the artwork width.
+ for j,n in enumerate(names):
+  a=(j-offset)*theta
+  if abs(a)>1.66:continue
+  r=(w+.55)/theta
+  x=sin(a)*r+(j-1)*exitSide*8;depth=z+(cos(a)-1)*r-abs(j-1)*exitSide*5
+  g=T(x,y,depth,-a*49+fold,0,0)
+  ground(x,depth,w,y-w*.625-.38)
+  card(g,w,w*1.25,art(n),brass)
+def gallery(f):
+ if f<3900:
+  t=f-3726
+  cam(f,z=16+6*E(t,43,53),yaw=-13+21*E(t,51,116),pitch=-4+10*E(t,0,140))
+  arc([maj[2],hot[0],hot[1],hot[2],road[0],stop,road[2],maj[1],home],1+2.4*E(t,0,75)+2.6*E(t,73,94),5.74,.47,.14)
+ elif f<4093:
+  t=f-3900;a=E(t,0,44)
+  cam(f,z=21.3+1.1*(1-a),yaw=-17*(1-a)+3*sin(t*.025),pitch=3*(1-a))
+  x=-2.15*(1-E(t,90,33))
+  for i in [-1,1]:
+   if a<1:card(T(i*(6+10*a),.25,-2,-i*27),5.65,7.06,art(hot[i]))
+  ground(x,0,7)
+  m=T(x,0,0,28*(1-a),0,-3*(1-a))
+  build(allin,m,7.03,f,[4013,4057,4067,4080])
+  if t<119:
+   for i,s in enumerate(['كل الخدمات','في عبارة واحدة']):
+    text(s,T(5.05,1-i*1.42,.18,-10),.87,[white,amber][i],t-32-i*16,6.8,opacity=1-E(t,83,12))
+ else:
+  i=min(3,(f-4093)//60);t=(f-4093)%60
+  a=E(t,0,15);pull=E(t,30,29) if i==3 else 0
+  cam(f,z=21.6+.85*sin(t*.07)-5.08*pull,yaw=(-1)**i*(15-19*a+4*sin(t*.071)),pitch=6-8*E(t,0,59))
+  arc([maj,hot,road,[stop,allin,home]][i],1+(-1)**i*(.81*(1-a)-.09*sin(pi*t/60)),5.43,.49,.05,fold=52*(1-a)*(-1)**i,exitSide=pull)
