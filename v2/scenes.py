@@ -86,7 +86,7 @@ def study(f):
  t=f-1789;q=E(t,24,68);b=E(f,1931,32)
  cam(f,warm=E(t,11,28),yaw=-14*(1-E(t,0,36)),pitch=7*(1-E(t,0,32)),z=21.9-1.13*E(t,28,74))
  m=T(-.54*(1-q)-12*b,.08,-.1,-4*(1-q)-84*b,0,4*(1-q))
- ground(-2*(1-q),0,8)
+ ground(-2*(1-q)-12*b,0,8)
  w=6.32;h=8.94
  for i,n in enumerate([1,4,5,6,9,8]):
   x=(-1 if i%2 else 1);a=E(t,3+i*4,66)
@@ -107,8 +107,8 @@ def gauge(f):
   cam(f,z=14+8*E(t,0,71),yaw=-15+24*t/85,pitch=8)
   glow(T(0,0,-3),19,15,amber,.32)
   dial(T(-3.04,.03,0,12),7.7,t,False)
-  text('أصغر التفاصيل',T(4.03,.77,.4,-10),.87,white,t,7.1)
-  text('وراءها قرار',T(4.2,-.65,.5,-10),1.08,amber,t-36,7.1,thick=4)
+  text('أصغر التفاصيل',T(3.66,.77,.4,-10),.75,white,t,6.72)
+  text('وراءها قرار',T(3.8,-.65,.5,-10),1.08,amber,t-36,7.1,thick=4)
   return
  a=E(f,3527,21)*(1-E(f,3600,24));b=E(f,3615,20);c=E(f,3706,9)
  cam(f,x=0,z=21.4-1.2*a,yaw=6*sin((f-3487)*.026),pitch=2)
@@ -194,7 +194,7 @@ def service(i,g):
  if i==2:sofa(g)
  if i==3:
   disk(g@T(y=.15,rx=90),1.99,.18,brass)
-  box(g@T(y=.23),1.69,1.74,1.69,steel,'ball',.96)
+  box(g@T(y=.23),1.69,1.74,1.69,steel,'dome',.96)
   disk(g@T(y=.21,rx=90),1.87,.28,ink)
   box(g@T(y=1.19),.26,.26,.26,brass,'ball',.9)
  if i==4:
@@ -340,3 +340,116 @@ def story(f):
  if f<654:services(f)
  elif f<1673:board(f)
  else:later(f)
+def restaurant(f):
+ t=f-1981;i=sum(f>=k for k in [2038,2102,2158,2200,2255,2310])
+ cam(f,z=20+1.74*E(t,0,36)-.95*E(f,2200,160),yaw=-15+22*E(t,0,350),pitch=2+2*sin(t*.022))
+ x=-4.1+1.5*(1-E(t,0,22))
+ m=T(x,0,0,19-19*E(t,0,205))
+ ground(x,0,6)
+ for j in [-1,1]:
+  g=m@T(2.73*j,0,-.4,-j*19)
+  box(g,.88,8.77,.21,ink)
+  for k in range(-3,4):box(g@T(y=k*1.22,z=.13),.4,.13,.032,steel,'soft')
+ start=[1981,2038,2102,2158,2200,2255,2310][i];u=f-start
+ screen(m,4.78,'restaurant-ad',start,[2038,2102,2158,2200,2255,2310,2365][i],[0,286,335,367,412,464,546][i],f)
+ g=T(3.92,.04,0,-12+6*sin(.03*t))
+ if i<2:
+  text('إعلان المطعم',g@T(y=2.41),1.01,white,t,7)
+  service(3,g@T(0,-1.18-9*E(f,2038,26),0)@S(1.88))
+  text('لمن؟',g@T(y=-.2),1.83,amber,f-2055,6,thick=6)
+ elif i==2:
+  g=g@T(y=5*(1-pop(u,0,15)),rz=-4)
+  for j in [-1,1]:
+   box(g@T(j*2.39,2.79),.042,5,.038,steel)
+  box(g,7.54,2.93,.4,amber)
+  for j in [-1,1]:disk(g@T(j*2.39,1.11,.22),.19,.072,steel)
+  text('للإيجار',g@T(z=.26),1.39,ink,u+8,6.5)
+ else:
+  if i==3:
+   ring(g@T(-.91,1.11),1.45,brass)
+   box(g@T(.8,1.11),2.33,.18,.14,brass)
+   for j in [1.28,1.77]:box(g@T(j,.93),.19,.5,.16,brass)
+  else:
+   text(['٠١','٠٢','٠٣'][i-4],g@T(y=1.66),1.65,ice,u,thick=3)
+  text(['أصحاب المطاعم','مطعم من طابقين','مساحة داخلية','إطلالة على'][i-3],g@T(y=-.21),.91,white,u,7.39)
+  text(['والمستثمرون','مدخل المشروع','طابق علوي','الخط العام'][i-3],g@T(y=-1.56),.9,amber,u-5,7.32)
+def councils(f):
+ t=f-2365
+ if f<2653:
+  a=E(f,2462,27)*(1-E(f,2529,26));b=E(f,2533,22)
+  cam(f,True,x=-4*a,z=21.9-8*a+1.32*b,yaw=13*sin(t*.022),pitch=4+3*sin(t*.024))
+  for i,n in enumerate(maj[:2]):
+   x=4.33*(i*2-1)+i*a*7
+   ground(x,0,6)
+   m=T(x,-.26,0,-x*3,0,2-4*i)
+   card(m,5.14,6.43,raw(n),brass)
+   text(['مجلس صاحبك','جلسة خاصة'][i],T(x,3.69,.11),.79,ink,t-6*i,6.9,opacity=1-E(a,0,.23))
+  if f<2504:
+   g=T(-4.1,-2.11-6*E(f,2462,16),1.02,12,rz=-6)
+   q=pop(f,2411)
+   if q:
+    box(g,4.26*q,1.35*q,.22,amber)
+    text('مجانًا',g@T(z=.13),.87,ink,f-2412)
+  if b:
+   text('؟',T(0,.94,2,ry=22*sin(t*.03)),3.2,ink,f-2533,3.1,thick=9)
+   g=T(0,-2.68,2)
+   box(g,6.25*b,1.37,.22,ink)
+   text('لماذا يدفع؟',g@T(z=.16),.83,white,f-2540)
+  return
+ t=f-2653
+ if f<2750 or f>=3001:
+  rawOnly=f<2750;u=t if rawOnly else f-3001
+  cam(f,True,z=(26-4.53*E(t,0,65) if rawOnly else 16+6*E(u,0,26)),yaw=12-17*E(u,0,78),pitch=3)
+  for i in range(3):
+   x=(1-i)*5.9
+   a=E(u,9*i,36) if rawOnly else 1
+   m=T(x,.52-6*(1-a),-.92*abs(i-1)-4*(1-a),-3.6*x+41*(1-a))
+   ground(x,-.92*abs(i-1),5.66,-3.34)
+   card(m,5.42,6.775,raw(maj[i]) if rawOnly else art(maj[i]),brass)
+   text((['الأصدقاء','الضيوف','المناسبة'] if rawOnly else ['نفس المجلس','ثلاث مناسبات','ثلاث رسائل'])[i],T(x,-3.96,0),.61,ink,u-10-i*(12 if rawOnly else 27),5.21)
+ else:
+  i=0 if f<2843 else 1 if f<2910 else 2
+  u=f-[2750,2843,2910][i];a=E(u,0,19 if i!=2 else 30)
+  cam(f,True,z=21.82-(7 if i==2 else 2.5)*(1-a),x=(1.16 if i==2 else 0)*(1-a),yaw=13-16*E(u,0,62),pitch=2)
+  for j in [-1,1]:
+   x=j*(6.1+2.93*a)
+   card(T(x,.1,-2.7-4*a,-j*41),4.75,5.94,raw(maj[(i+j)%3]),brass)
+  g=T(0,0,.1,13*(1-a),0,2-2*a)
+  ground(0,0,7)
+  build(maj[i],g,7.2,u,[[12,30],[8,23],[22,43]][i])
+  if i==1 and u<13:card(T(-12*E(u,0,13),0,4,ry=75*E(u,0,13)),7,8.75,art(maj[0]))
+def sweets(f):
+ t=f-3095
+ if f<3186:
+  cam(f,True,z=22-2*E(t,0,88),yaw=-14+21*E(t,0,90),pitch=12+8*E(t,0,80))
+  m=T(-3.93,-1.5,0,ry=-18+t*.43)
+  shadow(m@T(y=-.7,rx=-90),9.4,8,.69)
+  box(m,5.3,1.42,4.25,'912c28')
+  box(m@T(y=.74),5.2,.15,4.15,brass)
+  for i in range(5):
+   for j in range(4):
+    k=m@T(i-2,.94,j-1.5,ry=45)
+    box(k,.67,.34,.67,'eca749' if (i+j)%2 else 'd58132','soft')
+    box(k@T(y=.21),.22,.1,.28,'829345','ball')
+  a=E(t,13,40)
+  lid=m@T(0,1.25,-2.12,rx=-96*a)@T(z=2.12)
+  box(lid,5.42,.55,4.3,'ac3827');box(lid@T(y=.28),5.35,.05,.29,brass)
+  box(lid@T(y=.28),.31,.05,4.3,brass)
+  text('ما علاقة الحلويات',T(3.73,1.01,0,-10,-20),.83,ink,t,7.8)
+  text('بالسفر؟',T(3.73,-.58,0,-10,-20),1.36,amber,t-34,7.36,thick=5)
+  auto(T(6-4.7*E(t,4,77),-2.72,1.7,12)@S(.74),ink)
+ else:
+  a=E(f,3186,111)*(1-E(f,3329,25));b=E(f,3290,17)*(1-E(f,3330,14))
+  cam(f,True,z=20.96-7.46*a,x=.12*b,y=-1.13*a,yaw=-8+12*E(t,88,167))
+  m=T(-3.12*b,0,0,-4+6*a)
+  ground(-1.9*b,0,7)
+  build(home,m,6.85,f,[3343,3358])
+  if b:
+   g=T(2.96,-1.1,1.08,-8)
+   box(g,4.9*b,1.28,.21,ink)
+   text('إيش جبت لي معك؟',g@T(z=.14),.46,white,f-3299,4.53,opacity=b)
+def later(f):
+ if f<2365:restaurant(f)
+ elif f<3095:councils(f)
+ elif f<3402:sweets(f)
+ else:outro(f)
