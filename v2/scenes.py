@@ -164,3 +164,179 @@ def gallery(f):
   a=E(t,0,15);pull=E(t,30,29) if i==3 else 0
   cam(f,z=21.6+.85*sin(t*.07)-5.08*pull,yaw=(-1)**i*(15-19*a+4*sin(t*.071)),pitch=6-8*E(t,0,59))
   arc([maj,hot,road,[stop,allin,home]][i],1+(-1)**i*(.81*(1-a)-.09*sin(pi*t/60)),5.43,.49,.05,fold=52*(1-a)*(-1)**i,exitSide=pull)
+def pin(g,c=amber):
+ ring(g,1,c);ring(g,.92,c);ring(g,.84,c);ring(g,.76,c)
+ box(g@T(y=-.51),.67,.92,.32,c,'cone')
+def sofa(m,c='ce6333'):
+ for j in [-1,1]:
+  for i in [-1,1]:box(m@T(.72*i,.15,.34*j),.12,.25,.13,brass)
+  box(m@T(j*.85,.58,.04),.32,.59,.99,c,'soft')
+  box(m@T(j*.34,.57,.04),.664,.18,.88,'f7bf84','soft')
+  box(m@T(j*.37,.92,-.36,rx=-8),.72,.75,.29,c,'soft')
+ box(m@T(y=.35),1.84,.26,.99,c,'soft')
+def pump(m):
+ box(m@T(y=.77),1,1.54,.68,amber,'soft')
+ box(m@T(y=.11),1.23,.22,.8,ink)
+ box(m@T(y=1.09,z=.34),.79,.54,.06,ink)
+ box(m@T(y=1.1,z=.38),.62,.31,.05,ice)
+ box(m@T(y=.57,z=.35),.42,.07,.04,white)
+ ring(m@T(x=.65,y=.47),.55,ink)
+ for x in [.43,.88]:box(m@T(x,.79,.04),.08,.73,.08,ink)
+ box(m@T(.77,1.24,.04,rz=-55),.11,.41,.16,ink)
+def service(i,g):
+ if i==0:pump(g)
+ if i==1:
+  box(g@T(y=.32),1.85,.28,1.56,brass)
+  box(g@T(y=.56),1.81,.28,1.54,white,'soft')
+  box(g@T(0,.73,.33),1.83,.18,.93,'367982','soft')
+  box(g@T(0,.75,-.78),1.94,1.31,.13,ink)
+  for j in [-1,1]:box(g@T(j*.426,.87,-.43,rx=18),.77,.27,.51,white,'soft')
+ if i==2:sofa(g)
+ if i==3:
+  disk(g@T(y=.15,rx=90),1.99,.18,brass)
+  box(g@T(y=.23),1.69,1.74,1.69,steel,'ball',.96)
+  disk(g@T(y=.21,rx=90),1.87,.28,ink)
+  box(g@T(y=1.19),.26,.26,.26,brass,'ball',.9)
+ if i==4:
+  box(g@T(y=.7),1.72,1.38,1,white)
+  box(g@T(y=.63,z=.51),1.51,1.06,.03,dark)
+  for k in range(-3,4):
+   c=amber if k%2 else white
+   box(g@T(.27*k,1.4,.53,rx=21),.27,.1,.89,c)
+   box(g@T(.27*k,1.19,.91),.27,.29,.13,c,'soft')
+  box(g@T(.26,.58,.56),.056,1.1,.053,brass)
+def services(f):
+ t=f-284;a=E(f,359,48);b=E(f,522,59)
+ cam(f,True,z=20.2+2.5*a,yaw=-13+21*E(t,0,334),pitch=3+7*a)
+ x=-4.1+4.1*a
+ ground(x,-1,6)
+ m=T(x,1.57*a,-3.5*a,12-13*a)
+ if f<398:screen(m,4.42,'field-station-day',284,398,138,f)
+ elif b<1:card(m@T(y=b*9),4.43,5.54,raw(allin))
+ if not a:
+  text('مجمع عبادكو',T(3.73,.85,0,-9),1.29,ink,t-8,8)
+  text('لحج',T(3.76,-1.03,0,-9),1.66,amber,t-41,5,thick=6)
+  pin(T(1.17,-.83,.05,-12)@S(.85),ink)
+ if a:
+  for i,k in enumerate([371,402,433,464,495]):
+   r=pop(f,k)
+   if not r:continue
+   x=(2-i)*(3.58+.23*b);z=2.65-abs(i-2)*.65
+   g=T(x,-2.7,z,ry=-x*4+14*sin(.025*(f-k)))
+   ground(x,z,2.7,-2.93)
+   disk(g@T(y=-.09,rx=90),2.65,.18,ink)
+   ring(g@T(rx=90),2.57,brass)
+   service(i,g@S(r*1.13))
+   text(['وقود','فندق','مجالس','مطعم','محلات'][i],T(x,-3.69,z),.53,ink,f-k,2.7)
+   if b:
+    u=pop(f,548+14*i)
+    if u:
+     o=T(x,1.26+abs(i-2)*.54,z-.32)
+     box(o@T(y=.48),.48*u,.48*u,.48*u,ink,'ball')
+     box(o,.85*u,.5*u,.45*u,ink,'soft')
+     text(['تزوّد','راحة','لقاء','استثمار','تسوّق'][i],o@T(y=1.32),.53,ink,f-548-14*i,2.6)
+def auto(m,c):
+ shadow(m@T(y=.013,rx=-90),4.35,2.25,.89)
+ box(m@T(y=.53),2.67,.58,1.26,c,'soft')
+ box(m@T(.14,.89),1.66,.67,1.13,'17354a','soft',.72)
+ box(m@T(.16,1.22),1.42,.11,1.13,c,'soft')
+ for j in [-1,1]:
+  box(m@T(.17,.97,.56*j),.085,.49,.042,c)
+  box(m@T(-.65,.8,j*.66),.18,.11,.21,c,'soft')
+  for i in [-1,1]:
+   box(m@T(i*1.325,.59,j*.39),.06,.16,.32,white if i<0 else 'e23c1c','soft')
+   w=m@T(i*.85,.348,j*.592)
+   box(w,.72,.72,.72,'0c1522','tire',.16)
+   disk(w,.48,.28,steel);disk(w,.3,.31,dark);disk(w,.14,.33,brass)
+ box(m@T(-1.34,.4),.05,.19,.58,ink)
+def station(m):
+ shadow(m@T(y=.01,rx=-90),7,4.5,.72)
+ box(m@T(y=.13),4.6,.26,2.47,white)
+ for x in [-1.67,1.67]:
+  box(m@T(x,1.06,-.5),.2,2,.24,white)
+  pump(m@T(x*.58,.26,.29)@S(.71))
+ box(m@T(y=2),4.92,.34,2.65,'144363')
+ box(m@T(y=2.19),4.96,.11,2.68,amber)
+ for j in [-1,1]:box(m@T(j*1.1,1.81,.58),1.24,.071,.13,ice)
+ box(m@T(-2.8,1.36,0),.22,2.65,.22,steel)
+ box(m@T(-2.8,2.52,0),1.18,1.68,.18,white)
+ flat(m@T(-2.8,2.52,.1),1.02,1.46,'brand/abadco-logo.png')
+def house(m):
+ shadow(m@T(y=.01,rx=-90),4.6,3.78,.68)
+ box(m@T(y=.8),2.16,1.6,1.9,white)
+ for i in [-1,1]:
+  box(m@T(i*.59,1.89,0,rz=-i*31),1.47,.17,2.3,'c45728')
+  box(m@T(i*.67,.93,.96),.42,.55,.044,'204962')
+ box(m@T(y=1.52,rz=45),1.47,1.47,1.82,white)
+ box(m@T(y=.51,z=.96),.56,1.01,.05,brass)
+ for x in [1.5,-1.6]:
+  box(m@T(x,.52,-.4),.17,1,.18,brass)
+  box(m@T(x,1.36,-.4),.94,1.84,.96,'34796e','ball')
+def route(m,x,z,x1,z1,a,c,width=.09):
+ length=math.hypot(x1-x,z1-z)*a
+ angle=-math.degrees(math.atan2(z1-z,x1-x))
+ box(m@T(x,.04,z,angle)@T(length/2),length,.035,width,c,'box')
+def board(f):
+ n=max(i for i,k in enumerate([654,742,878,921,1000,1081,1148,1273,1331,1407,1490,1604]) if f>=k)
+ t=f-[654,742,878,921,1000,1081,1148,1273,1331,1407,1490,1604][n]
+ a=E(t,0,[84,136,43,79,81,67,101,58,76,83,114,69][n])
+ multi=n>=7;near=n in [1,2]
+ if near:cam(f,True,x=(4-6*a if n==1 else -2-a),y=-.42,z=12.8+1.2*a,yaw=-19+24*a,pitch=13+3*a)
+ else:cam(f,not multi,z=(22+2*a if n==11 else 23.4 if multi else 22.7),yaw=-14+18*a if n==0 else 10*sin(.014*f),pitch=(38+11*a if n==11 else 37 if multi else 29+5*sin(.018*f)))
+ m=T(y=-1.09 if not multi else -.66)
+ shadow(m@T(y=-.76,rx=-90),25,15,.82)
+ box(m@T(y=-.37),17.1,.65,9.6,'1a4556' if multi else 'e4ba86')
+ box(m@T(y=-.07),17.15,.12,9.63,dark if multi else 'f3dcad')
+ lanes=[-2.89,0,2.9] if multi else [2.08]
+ for z in lanes:
+  box(m@T(y=.005,z=z),17,.04,1.84 if multi else 2.49,'243847','box')
+  for j in range(-7,8):box(m@T(j*1.14,.032,z),.56,.01,.053,'bcd0c8','box')
+  for j in [-1,1]:box(m@T(0,.035,z+j*(.85 if multi else 1.13)),16.97,.01,.034,white,'box')
+ if not multi:
+  for k in range(-8,9):
+   box(m@T(k*.98,.068,.73),.96,.124,.15,white if k%2 else ink,'box')
+  for j in (-1,1):
+   post=m@T(j*7.75,0,-1.23)
+   shadow(post@T(rx=-90),1.3,1.4)
+   box(post@T(y=1.56),.072,3.12,.072,dark)
+   box(post@T(y=3.12,z=.45),.082,.08,1,dark)
+   box(post@T(y=3.08,z=1.02),.245,.124,.59,steel)
+   glow(post@T(y=3,z=1.24),.77,.77,white,.9)
+  station(m@T(-2.43,0,-.88)@S(1.14))
+  if n not in (5,6) and not near:pin(m@T(-2.35,3.89,-.84)@S(max(.001,pop(f,713)) if n==0 else 1))
+  if n==0:
+   x=7-14*a
+   route(m,7,2.08,-7,2.08,a,amber,.16)
+   screen(m@T(4.35,2.5,-1.72,-14),2.72,'field-station-day',654,742,154,f)
+  elif n==1:x=7-11*a
+  elif n==2:x=-4-.89*(1-(1-a)**3)
+  elif n==3:x=7-5*a
+  elif n==4:x=-4+10.9*a
+  elif n==5:x=6-13*a
+  else:
+   u=E(t,29,61);x=5.15-6.5*u
+   if t>17:house(m@T(5.33,0,-2.41,-16)@S(pop(t,17)))
+   route(m,5.15,.32,-1.35,.32,u,amber,.15)
+  auto(m@T(x,.06,.32 if n==6 else 2.08,180 if n==4 else 0)@S(.72),amber)
+  if not near and n!=6:
+   for i,s in enumerate(['عدن','لحج']):text(s,m@T(6.71-13.42*i,.08,4,rx=-90),.81,ink)
+  if n in (3,4,5,6):
+   g=T(4.03,2.8 if n!=6 else 3.21,0,-7,rx=-19)
+   text(['بداية الرحلة','قريب من وجهته','لماذا يتوقّف؟','كيف نجذب أهل المنطقة؟'][n-3],g,.89,ink,t,8.8)
+  if n==5:text('؟',m@T(-2.26,3.94,-.7),2.41,ink,t,thick=9)
+ else:
+  station(m@T(-4.2,.04,-1.32)@S(.74))
+  house(m@T(6.52,.03,2.92)@S(.68))
+  for i,(z,k,c,s) in enumerate(zip(lanes,[1331,1407,1490],[ice,amber,white],['العابر','المتوقّف','القاصد'])):
+   u=E(f,k,[70,60,96][i]);start=7 if i!=2 else 4.82;end=[-7.34,-3.14,-4.91][i]
+   zz=z+[-.1,-.89,-2.46][i]*E(u,.66,.34)
+   xx=start+(end-start)*u
+   route(m,start,z,end+.33*(start-end),z,min(u/.67,1),c,.135)
+   if u>.67:route(m,end+.33*(start-end),z,xx,zz,1,c,.135)
+   if f>=k:auto(m@T(xx,.08,zz,-35*E(u,.66,.26) if i==2 else 0)@S(.64),c)
+   text(s,m@T(1.6,.11,z-1.29,rx=-82),.73,c,f-1273-8*i,2.74)
+  if f>=1465:text('توقّف',m@T(-4.3,2.43,-1.18),.71,amber,f-1465)
+def story(f):
+ if f<654:services(f)
+ elif f<1673:board(f)
+ else:later(f)
