@@ -2,3 +2,6 @@ abadco/
 node_modules/
 output/
 .cache/
+
+direction/
+v2/cache/
